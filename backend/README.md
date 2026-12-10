@@ -1,58 +1,40 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# API de Personas — ISC-305
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+En esta práctica hice una API con Laravel y MySQL para registrar, consultar, actualizar y eliminar personas. Usé Postman para probar las peticiones y revisar las respuestas en JSON.
 
-## About Laravel
+## Cómo ejecutar el proyecto
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
-
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
-
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
-
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+Desde la carpeta principal del repositorio, entra a `backend`, instala las dependencias y crea tu archivo `.env` si todavía no existe:
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+cd backend
+composer install
+cp -n .env.example .env
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Crea una base de datos llamada `isc305_unidad3` en MySQL. En el archivo `.env`, selecciona `mysql` en `DB_CONNECTION`, coloca `isc305_unidad3` en `DB_DATABASE` y escribe tu usuario y contraseña de MySQL. Si `APP_KEY` está vacío, ejecuta `php artisan key:generate`.
 
-## Contributing
+Después, desde `backend`, ejecuta:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+php artisan config:clear
+php artisan migrate
+php artisan serve --port=8002
+```
 
-## Code of Conduct
+## Rutas que probé en Postman
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+La dirección de la API es `http://localhost:8002`. Si el servidor muestra otro puerto, usa ese en Postman.
 
-## Security Vulnerabilities
+| Método | Ruta | Qué hace |
+|---|---|---|
+| GET | `/api/hola` | Comprueba que la API esté funcionando. |
+| GET | `/api/personas` | Lista las personas registradas. |
+| GET | `/api/personas/{id}` | Busca una persona por su ID. |
+| POST | `/api/personas` | Registra una persona. |
+| PUT | `/api/personas/{id}` | Actualiza los datos de una persona. |
+| DELETE | `/api/personas/{id}` | Elimina una persona. |
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Para crear o actualizar una persona, envié `dni`, `nombre` y `fecha_nacimiento` en el cuerpo JSON. El DNI va entre comillas para conservar los ceros iniciales. En las rutas con `{id}`, usé el número que devolvió la API al crear el registro.
 
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+La colección de Postman está en la carpeta `postman/`.
