@@ -9,3 +9,6 @@ Route::get('/hola', function () {
         'asignatura' => 'ISC-305 Programación Web',
     ]);
 });
+
+Route::get('/personas', [PersonaController::class, 'index']);
+Route::get('/personas/{id}', [PersonaController::class, 'show'])->whereNumber('id');
