@@ -1,0 +1,143 @@
+{
+  "info": {
+    "name": "ISC-305 · API básica de Personas",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "noauth"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8002",
+      "type": "string"
+    },
+    {
+      "key": "persona_id",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Probar API",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/hola"
+      }
+    },
+    {
+      "name": "Listar personas",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/personas"
+      }
+    },
+    {
+      "name": "Crear persona",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/personas",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"dni\": \"0000000000001\",\n  \"nombre\": \"Ana López\",\n  \"fecha_nacimiento\": \"2000-05-15\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 201) {",
+              "    const persona = pm.response.json();",
+              "    if (Number.isInteger(persona.id)) {",
+              "        pm.collectionVariables.set('persona_id', String(persona.id));",
+              "    }",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Consultar persona por ID",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/personas/{{persona_id}}"
+      }
+    },
+    {
+      "name": "Actualizar persona",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/personas/{{persona_id}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"dni\": \"0000000000001\",\n  \"nombre\": \"Ana María López\",\n  \"fecha_nacimiento\": \"2000-05-15\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Eliminar persona",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/personas/{{persona_id}}"
+      }
+    }
+  ]
+}
